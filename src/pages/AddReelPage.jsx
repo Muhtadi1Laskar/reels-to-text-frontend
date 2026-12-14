@@ -40,7 +40,7 @@ export default function AddReelPage() {
         subtitle="Paste a video link. We'll transcribe it and pull out the books, movies, comics, anime and manga it recommends."
       />
       <form className="job-form" onSubmit={submit} noValidate>
-        <label htmlFor="reel-url">Instagram Reel URL</label>
+        <label htmlFor="reel-url">Video URL</label>
         <div className="job-input-row">
           <input
             id="reel-url"
