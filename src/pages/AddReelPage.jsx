@@ -13,8 +13,8 @@ export default function AddReelPage() {
 
   async function submit(e) {
     e.preventDefault();
-    const problem = validateReelUrl(url);
-    if (problem) return setError(problem);
+    // const problem = validateReelUrl(url);
+    // if (problem) return setError(problem);
     setError('');
     setBusy(true);
     try {
@@ -35,9 +35,9 @@ export default function AddReelPage() {
   return (
     <>
       <PageHeading
-        eyebrow="PROCESS A NEW REEL"
+        eyebrow="PROCESS A NEW Link"
         title="Add a reel"
-        subtitle="Paste an Instagram Reel link. We'll transcribe it and pull out the books, movies, comics, anime and manga it recommends."
+        subtitle="Paste a video link. We'll transcribe it and pull out the books, movies, comics, anime and manga it recommends."
       />
       <form className="job-form" onSubmit={submit} noValidate>
         <label htmlFor="reel-url">Instagram Reel URL</label>
@@ -47,7 +47,7 @@ export default function AddReelPage() {
             type="url"
             inputMode="url"
             autoComplete="off"
-            placeholder="https://www.instagram.com/reel/…"
+            placeholder="e.g. https://www.instagram.com/reel/…"
             value={url}
             onChange={(e) => setUrl(e.target.value)}
             aria-invalid={!!error}

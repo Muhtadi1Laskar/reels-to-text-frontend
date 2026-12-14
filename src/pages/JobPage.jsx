@@ -17,16 +17,16 @@ const META = {
     "The job was created and is waiting for the workflow to start.",
   ],
   processing: [
-    "Processing your reel",
+    "Processing your video",
     "Downloading, transcribing and extracting recommendations. This can take several minutes.",
   ],
   completed: [
     "All done",
-    "The recommendations from this reel are saved to your library.",
+    "The recommendations from this video are saved to your library.",
   ],
   failed: [
     "Processing failed",
-    "Something went wrong while processing this reel.",
+    "Something went wrong while processing this video.",
   ],
 };
 const ICON = { completed: "✓", failed: "✕" };

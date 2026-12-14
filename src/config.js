@@ -14,5 +14,5 @@ export const NAV = [
   { key: 'videos', icon: '▦', label: 'All videos', short: 'Videos' },
   { key: 'recommendations', icon: '✳', label: 'Recommendations', short: 'Discover' },
   { key: 'categories', icon: '◫', label: 'Categories', short: 'Categories' },
-  { key: 'add', icon: '＋', label: 'Add reel', short: 'Add' },
+  { key: 'add', icon: '＋', label: 'Add link', short: 'Add' },
 ];

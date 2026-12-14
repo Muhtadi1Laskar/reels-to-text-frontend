@@ -18,8 +18,8 @@ function crumbsFor(pathname) {
     case 'category': return ['Library', 'Categories', categoryLabel(arg)];
     case 'video': return ['Library', 'Videos', 'Video details'];
     case 'recommendation': return ['Library', 'Recommendations', 'Details'];
-    case 'add': return ['Library', 'Add reel'];
-    case 'job': return ['Library', 'Add reel', 'Job status'];
+    case 'add': return ['Library', 'Add link'];
+    case 'job': return ['Library', 'Add link', 'Job status'];
     default: return ['Library', 'All videos'];
   }
 }
