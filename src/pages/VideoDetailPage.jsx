@@ -2,7 +2,9 @@ import { Link, useParams } from 'react-router-dom';
 import { categoryLabel, formatDate, safeUrl } from '../utils';
 import { useFetch } from '../hooks/useFetch';
 import { RecommendationCard } from '../components/Cards';
-import { Cover, EmptyState, ErrorState, Loading, SectionHeading, Stat } from '../components/ui';
+import VideoPlayer from '../components/VideoPlayer';
+import DeleteVideo from '../components/DeleteVideo';
+import { EmptyState, ErrorState, Loading, SectionHeading, Stat } from '../components/ui';
 
 export default function VideoDetailPage() {
   const { id } = useParams();
@@ -20,14 +22,12 @@ export default function VideoDetailPage() {
       <Link className="detail-back" to="/videos">← Back to all videos</Link>
       <div className="video-detail-layout">
         <div>
-          <div className="video-player-thumb">
-            <Cover url={video.video_thumbnail_url || video.thumbnail_url} alt={video.video_title || 'Video thumbnail'} placeholder="VIDEO" />
-            {url && (
-              <a className="play-overlay" href={url} target="_blank" rel="noopener noreferrer" aria-label="Open source video">
-                <span>▶</span>
-              </a>
-            )}
-          </div>
+          <VideoPlayer
+            embedUrl={video.embedded_url}
+            thumbnail={video.video_thumbnail_url || video.thumbnail_url}
+            title={video.video_title}
+            sourceUrl={url}
+          />
           <h1 className="detail-title">{video.video_title || 'Untitled video'}</h1>
           <div className="detail-subtitle">{label} · Added {formatDate(video.video_created_at)}</div>
         </div>
@@ -42,6 +42,7 @@ export default function VideoDetailPage() {
               Watch original video ↗
             </a>
           )}
+          <DeleteVideo videoId={video.video_id || id} />
         </aside>
       </div>
       <section className="detail-section">

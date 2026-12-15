@@ -6,7 +6,7 @@ import {
   TERMINAL,
   formatDateTime,
   formatDuration,
-  reelLabel,
+  sourceLabel,
 } from "../jobs";
 import { safeUrl } from "../utils";
 import { ErrorState, Loading, Stat } from "../components/ui";
@@ -86,7 +86,7 @@ export default function JobPage() {
   return (
     <>
       <Link className="detail-back" to="/add">
-        ← Add another reel
+        ← Add another video
       </Link>
       <div className="video-detail-layout">
         <div className="job-card">
@@ -135,7 +135,7 @@ export default function JobPage() {
             )}
             {TERMINAL.includes(status) && (
               <Link className="button" to="/add">
-                Process another reel
+                Process another video
               </Link>
             )}
           </div>
@@ -145,11 +145,11 @@ export default function JobPage() {
           <h3>Job details</h3>
           <Stat label="Status" value={status} />
           <Stat
-            label="Reel"
+            label="Source"
             value={
               reel ? (
                 <a href={reel} target="_blank" rel="noopener noreferrer">
-                  {reelLabel(reel)} ↗
+                  {sourceLabel(reel)} ↗
                 </a>
               ) : (
                 job.reel_url

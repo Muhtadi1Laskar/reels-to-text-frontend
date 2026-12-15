@@ -1,18 +1,27 @@
 export const TERMINAL = ['completed', 'failed'];
 export const POLL_MS = 7000; // API docs recommend 5–10 seconds
 
-const REEL_RE = /^https?:\/\/(www\.)?instagram\.com\/reels?\/[\w-]+/i;
-
-export function validateReelUrl(value) {
+export function validateVideoUrl(value) {
   const url = value.trim();
-  if (!url) return 'Paste an Instagram Reel link.';
-  if (!REEL_RE.test(url)) return 'That doesn’t look like an Instagram Reel URL, e.g. https://www.instagram.com/reel/XXXXXXXX/';
+  if (!url) return 'Paste a video link.';
+  try {
+    const u = new URL(url);
+    if (!['http:', 'https:'].includes(u.protocol) || !u.hostname.includes('.')) throw new Error();
+  } catch {
+    return 'That doesn’t look like a valid link. Paste the full URL, starting with https://';
+  }
   return '';
 }
 
-export function reelLabel(url) {
-  const m = String(url).match(/instagram\.com\/(reels?)\/([\w-]+)/i);
-  return m ? `instagram.com/${m[1]}/${m[2]}` : String(url);
+// Short, readable form of a video URL, e.g. "instagram.com/reel/XXXX".
+export function sourceLabel(url) {
+  try {
+    const u = new URL(url);
+    const label = u.hostname.replace(/^www\./, '') + u.pathname.replace(/\/$/, '');
+    return label.length > 46 ? label.slice(0, 45) + '…' : label;
+  } catch {
+    return String(url);
+  }
 }
 
 export function formatDuration(ms) {

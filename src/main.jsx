@@ -5,6 +5,7 @@ import App from './App';
 import { ConnectionProvider } from './connection';
 import './styles.css';
 import './jobs.css';
+import './video.css';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

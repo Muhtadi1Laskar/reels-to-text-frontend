@@ -1,15 +1,23 @@
-import { Link } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useFetch } from '../hooks/useFetch';
 import { VideoCard } from '../components/Cards';
 import { EmptyState, ErrorState, Loading, PageHeading, SectionHeading } from '../components/ui';
 
 export default function VideosPage() {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [notice] = useState(location.state?.notice);
+  useEffect(() => {
+    if (notice) navigate('.', { replace: true, state: null }); // don't re-show on refresh
+  }, []);
   const { data, error, loading, reload } = useFetch('/videos/all');
   if (loading) return <Loading />;
   if (error) return <ErrorState error={error} onRetry={reload} />;
   const videos = data.videos || [];
   return (
     <>
+      {notice && <div className="notice" role="status">{notice}</div>}
       <PageHeading
         eyebrow="YOUR VIDEO LIBRARY"
         title="All videos"
@@ -24,7 +32,7 @@ export default function VideosPage() {
         <div className="hero-actions">
           <Link className="button primary" to="/categories">Explore categories ↗</Link>
           <Link className="button ghost" to="/recommendations">Browse recommendations</Link>
-          <Link className="button ghost" to="/add">Add a reel</Link>
+          <Link className="button ghost" to="/add">Add a video</Link>
         </div>
       </section>
       <SectionHeading title="Recently added videos" note={`${videos.length} in your library`} />

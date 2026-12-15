@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { api } from '../api';
-import { loadRecent, reelLabel, saveRecent, validateReelUrl } from '../jobs';
+import { loadRecent, saveRecent, sourceLabel, validateVideoUrl } from '../jobs';
 import { PageHeading, SectionHeading } from '../components/ui';
 
 export default function AddReelPage() {
@@ -13,8 +13,8 @@ export default function AddReelPage() {
 
   async function submit(e) {
     e.preventDefault();
-    // const problem = validateReelUrl(url);
-    // if (problem) return setError(problem);
+    const problem = validateVideoUrl(url);
+    if (problem) return setError(problem);
     setError('');
     setBusy(true);
     try {
@@ -35,9 +35,9 @@ export default function AddReelPage() {
   return (
     <>
       <PageHeading
-        eyebrow="PROCESS A NEW Link"
-        title="Add a reel"
-        subtitle="Paste a video link. We'll transcribe it and pull out the books, movies, comics, anime and manga it recommends."
+        eyebrow="TRANSCRIBE A NEW VIDEO"
+        title="Add a video"
+        subtitle="Paste a link to a short video from Instagram, YouTube, Facebook or another site. We'll transcribe it and pull out the books, movies, comics, anime and manga it recommends."
       />
       <form className="job-form" onSubmit={submit} noValidate>
         <label htmlFor="reel-url">Video URL</label>
@@ -47,19 +47,19 @@ export default function AddReelPage() {
             type="url"
             inputMode="url"
             autoComplete="off"
-            placeholder="e.g. https://www.instagram.com/reel/…"
+            placeholder="https://…"
             value={url}
             onChange={(e) => setUrl(e.target.value)}
             aria-invalid={!!error}
             aria-describedby="reel-error"
           />
           <button className="button primary" type="submit" disabled={busy}>
-            {busy ? 'Submitting…' : 'Process reel'}
+            {busy ? 'Submitting…' : 'Process video'}
           </button>
         </div>
         {error && <p className="job-error" id="reel-error" role="alert">{error}</p>}
         <p className="job-hint">
-          Processing runs in the background and can take several minutes. You can leave the status page and come back to it later.
+          Works best with short videos. Processing runs in the background and can take several minutes — you can leave the status page and come back to it later.
         </p>
       </form>
       {recent.length > 0 && (
@@ -68,7 +68,7 @@ export default function AddReelPage() {
           <div className="detail-side job-recent-list">
             {recent.map((j) => (
               <Link key={j.jobID} className="job-recent" to={`/job/${j.jobID}`}>
-                <span>{reelLabel(j.reel_url)}</span>
+                <span>{sourceLabel(j.reel_url)}</span>
                 <span>Track ↗</span>
               </Link>
             ))}
