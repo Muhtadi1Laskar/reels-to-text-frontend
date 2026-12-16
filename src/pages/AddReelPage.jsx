@@ -18,7 +18,7 @@ export default function AddReelPage() {
     setError('');
     setBusy(true);
     try {
-      const res = await api('/job/create', { method: 'POST', body: { reel_url: url.trim() } });
+      const res = await api('/job/create', { method: 'POST', body: { URL: url.trim() } });
       const jobId = res?.jobID ?? res?.job_id; // JobResponse uses `jobID`
       if (!jobId) throw new Error('The server did not return a job ID.');
       saveRecent({ job_id: jobId, reel_url: url.trim() });
