@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { API_BASE, CATEGORIES } from '../config';
-import { safeUrl } from '../utils';
+import { catColor, safeUrl } from '../utils';
 
 export const Loading = () => (
   <div className="loading-state">
@@ -59,7 +59,7 @@ export function FilterChips({ active, onSelect, showAll = false, allActive = fal
   return (
     <div className="filter-row">
       {CATEGORIES.map((c) => (
-        <button key={c.key} className={`filter-chip${c.key === active ? ' active' : ''}`} onClick={() => onSelect(c.key)}>
+        <button key={c.key} className={`filter-chip${c.key === active ? ' active' : ''}`} style={{ '--c': catColor(c.key) }} onClick={() => onSelect(c.key)}>
           {c.label}
         </button>
       ))}

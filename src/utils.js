@@ -22,3 +22,7 @@ export function formatDate(value) {
     ? value
     : d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
 }
+
+// CSS colour for a category (used as the --c custom property on cards and pages).
+export const catColor = (key) =>
+  CATEGORIES.some((c) => c.key === String(key).toLowerCase()) ? `var(--c-${String(key).toLowerCase()})` : 'var(--accent)';

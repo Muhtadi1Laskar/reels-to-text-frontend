@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { api } from '../api';
 import { useConnection } from '../connection';
-import { POLL_MS, TERMINAL } from '../jobs';
+import { POLL_MS, TERMINAL, normalizeJob } from '../jobs';
 
 // Polls GET /job/update/{id} until the job is completed or failed.
 // A failed status *check* is not a failed *job*: errors are surfaced but polling continues.
@@ -19,7 +19,7 @@ export function useJob(jobId, interval = POLL_MS) {
       const data = await api(`/job/update/${encodeURIComponent(jobId)}`);
       if (stopped.current) return;
       setOnline(true);
-      setJob(data);
+      setJob(normalizeJob(data));
       setError(null);
       if (TERMINAL.includes(data.status)) {
         setLoading(false);

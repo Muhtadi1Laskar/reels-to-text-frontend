@@ -18,10 +18,11 @@ export default function AddReelPage() {
     setError('');
     setBusy(true);
     try {
-      const res = await api('/job/create', { method: 'POST', body: { url: url.trim() } });
-      if (!res?.jobID) throw new Error('The server did not return a job ID.');
-      saveRecent({ jobID: res.jobID, reel_url: url.trim() });
-      navigate(`/job/${res.jobID}`);
+      const res = await api('/job/create', { method: 'POST', body: { reel_url: url.trim() } });
+      const jobId = res?.jobID ?? res?.job_id; // JobResponse uses `jobID`
+      if (!jobId) throw new Error('The server did not return a job ID.');
+      saveRecent({ job_id: jobId, reel_url: url.trim() });
+      navigate(`/job/${jobId}`);
     } catch (err) {
       setError(
         err instanceof TypeError
@@ -67,7 +68,7 @@ export default function AddReelPage() {
           <SectionHeading title="Recent submissions" />
           <div className="detail-side job-recent-list">
             {recent.map((j) => (
-              <Link key={j.jobID} className="job-recent" to={`/job/${j.jobID}`}>
+              <Link key={j.job_id} className="job-recent" to={`/job/${j.job_id}`}>
                 <span>{sourceLabel(j.reel_url)}</span>
                 <span>Track ↗</span>
               </Link>

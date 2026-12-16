@@ -46,9 +46,22 @@ export function loadRecent() {
 }
 export function saveRecent(job) {
   try {
-    const list = [job, ...loadRecent().filter((j) => j.jobID !== job.jobID)].slice(0, 5);
+    const list = [job, ...loadRecent().filter((j) => j.job_id !== job.job_id)].slice(0, 5);
     localStorage.setItem(KEY, JSON.stringify(list));
   } catch {
     /* storage unavailable — ignore */
   }
+}
+
+// Accept camelCase or snake_case job fields so the UI works with either response shape.
+export function normalizeJob(d) {
+  return {
+    ...d,
+    job_id: d.job_id ?? d.jobID,
+    reel_url: d.reel_url ?? d.reelURL ?? d.reelUrl,
+    error_message: d.error_message ?? d.errorMessage ?? null,
+    created_at: d.created_at ?? d.createdAt,
+    completed_at: d.completed_at ?? d.completedAt ?? null,
+    github_run_id: d.github_run_id ?? d.githubRunID ?? d.githubWorkflowID,
+  };
 }

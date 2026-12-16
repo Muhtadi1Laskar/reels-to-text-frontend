@@ -1,6 +1,6 @@
-import { useState } from "react";
-import { safeUrl } from "../utils";
-import { Cover } from "./ui";
+import { useState } from 'react';
+import { safeUrl } from '../utils';
+import { Cover } from './ui';
 
 const isPortrait = (url) => /instagram\.com/i.test(url);
 
@@ -8,13 +8,13 @@ const isPortrait = (url) => /instagram\.com/i.test(url);
 // /reel/<id>/embed/ and /p/<id>/embed/. Convert any Instagram link to that form.
 function normalizeEmbed(raw) {
   const href = safeUrl(raw);
-  if (!href.startsWith("https://")) return "";
+  if (!href.startsWith('https://')) return '';
   const u = new URL(href);
   if (/(^|\.)instagram\.com$/i.test(u.hostname)) {
     const m = u.pathname.match(/^\/(?:[\w.]+\/)?(reels?|p|tv)\/([\w-]+)/i);
     if (m) {
       const kind = m[1].toLowerCase();
-      return `https://www.instagram.com/${kind === "p" || kind === "tv" ? kind : "reel"}/${m[2]}/embed/`;
+      return `https://www.instagram.com/${kind === 'p' || kind === 'tv' ? kind : 'reel'}/${m[2]}/embed/`;
     }
   }
   return href;
@@ -30,19 +30,9 @@ export default function VideoPlayer({ embedUrl, thumbnail, title, sourceUrl }) {
   if (!embed) {
     return (
       <div className="video-player-thumb">
-        <Cover
-          url={thumbnail}
-          alt={title || "Video thumbnail"}
-          placeholder="VIDEO"
-        />
+        <Cover url={thumbnail} alt={title || 'Video thumbnail'} placeholder="VIDEO" />
         {sourceUrl && (
-          <a
-            className="play-overlay"
-            href={sourceUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Open source video"
-          >
+          <a className="play-overlay" href={sourceUrl} target="_blank" rel="noopener noreferrer" aria-label="Open source video">
             <span>▶</span>
           </a>
         )}
@@ -52,22 +42,18 @@ export default function VideoPlayer({ embedUrl, thumbnail, title, sourceUrl }) {
 
   return (
     <>
-      <div className={`video-embed${isPortrait(embed) ? " portrait" : ""}`}>
+      <div className={`video-embed${isPortrait(embed) ? ' portrait' : ''}`}>
         {playing ? (
           <iframe
             src={embed}
-            title={title || "Video player"}
+            title={title || 'Video player'}
             allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write"
             allowFullScreen
             referrerPolicy="strict-origin-when-cross-origin"
             sandbox="allow-scripts allow-same-origin allow-presentation allow-popups allow-popups-to-escape-sandbox"
           />
         ) : (
-          <button
-            className="embed-poster"
-            onClick={() => setPlaying(true)}
-            aria-label={`Play ${title || "video"}`}
-          >
+          <button className="embed-poster" onClick={() => setPlaying(true)} aria-label={`Play ${title || 'video'}`}>
             <Cover url={thumbnail} alt="" placeholder="VIDEO" />
             <span className="embed-play">▶</span>
           </button>
@@ -75,10 +61,7 @@ export default function VideoPlayer({ embedUrl, thumbnail, title, sourceUrl }) {
       </div>
       {sourceUrl && (
         <p className="embed-note">
-          Video not loading?{" "}
-          <a href={sourceUrl} target="_blank" rel="noopener noreferrer">
-            Open the original ↗
-          </a>
+          Video not loading? <a href={sourceUrl} target="_blank" rel="noopener noreferrer">Open the original ↗</a>
         </p>
       )}
     </>
