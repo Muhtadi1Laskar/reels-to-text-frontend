@@ -1,19 +1,181 @@
 /* Embedded player, delete flow, notices. Uses tokens from styles.css. */
-.video-embed{position:relative;width:100%;aspect-ratio:16/9;background:#0b0c0f;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
-.video-embed.portrait{width:min(100%,360px);aspect-ratio:9/16}
-.video-embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.embed-poster{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;color:inherit}
-.embed-poster>:first-child{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.embed-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:68px;border-radius:50%;background:var(--accent);color:#1c2413;display:grid;place-items:center;font-size:22px;padding-left:4px;box-shadow:0 10px 30px #0008;transition:transform .18s}
-.embed-poster:hover .embed-play{transform:translate(-50%,-50%) scale(1.06)}
-.embed-poster:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
-.embed-note{color:var(--muted);font-size:12px;margin:10px 0 0}
-.embed-note a{color:var(--accent)}
-.button.danger{display:block;width:100%;margin-top:12px;color:var(--danger);border-color:#5a2a2a}
-.button.danger.solid{background:var(--danger);color:#2a0d0d;border-color:var(--danger)}
-.delete-box{margin-top:14px;border:1px solid #5a2a2a;background:#241616;border-radius:12px;padding:14px}
-.delete-box p{font-size:12px;line-height:1.5;margin:0 0 12px;color:#f0c4c4}
-.delete-box .job-error{margin:-4px 0 12px}
-.delete-actions{display:flex;gap:8px}
-.delete-actions .button{flex:1;width:auto;margin:0}
-.notice{background:var(--accent-dark);border:1px solid var(--accent-line);color:var(--accent);border-radius:10px;padding:11px 14px;font-size:12px;margin-bottom:20px}
+.video-embed {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: #0b0c0f;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden
+}
+
+.video-embed.portrait {
+    width: min(100%, 360px);
+    aspect-ratio: 9/16
+}
+
+.video-embed iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0
+}
+
+.embed-poster {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    color: inherit
+}
+
+.embed-poster>:first-child {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover
+}
+
+.embed-play {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #1c2413;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    padding-left: 4px;
+    box-shadow: 0 10px 30px #0008;
+    transition: transform .18s
+}
+
+.embed-poster:hover .embed-play {
+    transform: translate(-50%, -50%) scale(1.06)
+}
+
+.embed-poster:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -4px
+}
+
+.embed-note {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 10px 0 0
+}
+
+.embed-note a {
+    color: var(--accent)
+}
+
+.button.danger {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+    color: var(--danger);
+    border-color: #5a2a2a
+}
+
+.button.danger.solid {
+    background: var(--danger);
+    color: #2a0d0d;
+    border-color: var(--danger)
+}
+
+.delete-box {
+    margin-top: 14px;
+    border: 1px solid #5a2a2a;
+    background: #241616;
+    border-radius: 12px;
+    padding: 14px
+}
+
+.delete-box p {
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 0 0 12px;
+    color: #f0c4c4
+}
+
+.delete-box .job-error {
+    margin: -4px 0 12px
+}
+
+.delete-actions {
+    display: flex;
+    gap: 8px
+}
+
+.delete-actions .button {
+    flex: 1;
+    width: auto;
+    margin: 0
+}
+
+.notice {
+    background: var(--accent-dark);
+    border: 1px solid var(--accent-line);
+    color: var(--accent);
+    border-radius: 10px;
+    padding: 11px 14px;
+    font-size: 12px;
+    margin-bottom: 20px
+}
+
+.takeaway {
+    margin-top: 22px;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    border-radius: 14px;
+    background: var(--panel)
+}
+
+.takeaway summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 18px;
+    cursor: pointer;
+    list-style: none;
+    font: 600 13px var(--head);
+    letter-spacing: .04em
+}
+
+.takeaway summary::-webkit-details-marker {
+    display: none
+}
+
+.takeaway-icon {
+    color: var(--accent)
+}
+
+.takeaway-chevron {
+    margin-left: auto;
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid var(--muted);
+    border-bottom: 2px solid var(--muted);
+    transform: rotate(45deg);
+    transition: transform .2s
+}
+
+.takeaway[open] .takeaway-chevron {
+    transform: rotate(-135deg)
+}
+
+.takeaway p {
+    padding: 0 18px 18px;
+    color: var(--soft);
+    line-height: 1.7
+}
