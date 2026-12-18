@@ -1,6 +1,6 @@
 // Include /api/v1, no trailing slash. Override with VITE_API_BASE in .env.
 export const API_BASE =
-  import.meta.env.VITE_API_BASE || 'https://reels-to-text-backend.onrender.com/api/v1';
+  import.meta.env.VITE_API_BASE || 'https://reels-to-text-backend-7x8n.onrender.com/api/v1';
 
 // HTTP method for DELETE /videos/delete/{videoID}. Change here if your route uses another verb.
 export const DELETE_VIDEO_METHOD = 'DELETE';
