@@ -2,7 +2,24 @@ import { useState } from 'react';
 import { safeUrl } from '../utils';
 import { Cover } from './ui';
 
-const isPortrait = (url) => /instagram\.com/i.test(url);
+// Instagram embeds and Facebook reels are portrait (9:16); everything else is 16:9.
+const isPortrait = (url) =>
+  /instagram\.com/i.test(url) || (/facebook\.com\/plugins\/video/i.test(url) && /%2Freels?%2F/i.test(url));
+
+// Facebook's normal pages refuse to be framed, but its video plugin accepts any public
+// video/reel URL via ?href=. Works for facebook.com/reel/…, /watch/?v=…, /<page>/videos/… and fb.watch links.
+function facebookEmbed(u) {
+  if (/^\/plugins\/video\.php/i.test(u.pathname)) return u.href; // already an embed URL
+  let target;
+  if (/(^|\.)fb\.watch$/i.test(u.hostname)) {
+    target = `https://fb.watch${u.pathname}`;
+  } else {
+    target = `https://www.facebook.com${u.pathname}`;
+    const v = u.searchParams.get('v'); // /watch/?v=ID needs its query; tracking params are dropped
+    if (v) target += `?v=${v}`;
+  }
+  return `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(target)}&show_text=false`;
+}
 
 // Instagram refuses to be framed on its normal pages (X-Frame-Options), but allows
 // /reel/<id>/embed/ and /p/<id>/embed/. Convert any Instagram link to that form.
@@ -17,6 +34,7 @@ function normalizeEmbed(raw) {
       return `https://www.instagram.com/${kind === 'p' || kind === 'tv' ? kind : 'reel'}/${m[2]}/embed/`;
     }
   }
+  if (/(^|\.)(facebook\.com|fb\.watch)$/i.test(u.hostname)) return facebookEmbed(u);
   return href;
 }
 
